@@ -1,0 +1,121 @@
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp var(--duration-slow) var(--ease-smooth) both;
+  transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+.stage0 { border-left: 3px solid var(--warning); }
+.stage1 { border-left: 3px solid var(--secondary); }
+.stage2 { border-left: 3px solid var(--success); }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.topicTag {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--secondary-light);
+  background: rgba(0, 206, 201, 0.12);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cardType {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ── Stage Indicator ── */
+.stageIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  position: relative;
+  padding: 0 var(--space-2);
+}
+
+.stageLine {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 50%;
+  height: 2px;
+  background: var(--bg-elevated);
+  z-index: 0;
+  border-radius: 1px;
+}
+
+.stageProgress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--warning), var(--secondary), var(--success));
+  border-radius: 1px;
+  transition: width var(--duration-slow) var(--ease-smooth);
+}
+
+.stageDot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  transition: all var(--duration-normal) var(--ease-spring);
+}
+
+.stageDotActive {
+  background: var(--bg-surface-alt);
+  box-shadow: var(--shadow-md);
+  transform: scale(1.1);
+}
+
+.stageEmoji {
+  font-size: 16px;
+}
+
+/* ── Content ── */
+.content {
+  text-align: center;
+  padding: var(--space-6) 0;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: scaleIn var(--duration-normal) var(--ease-spring);
+}
+
+.stageLabel {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-3);
+}
+
+.stageText {
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+/* ── Actions ── */
+.actions {
+  margin-top: var(--space-4);
+}

@@ -1,0 +1,123 @@
+// Project Antigravity — Database Schema
+// MVP: SQLite via Prisma. Switch to PostgreSQL by changing provider + DATABASE_URL.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String     @id @default(uuid())
+  email         String     @unique @default("default@antigravity.local")
+  displayName   String     @default("Learner")
+  preferences   String     @default("{}") // JSON: { difficulty: "medium", ... }
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  documents     Document[]
+  progress      Progress[]
+  sessions      Session[]
+}
+
+model Document {
+  id            String     @id @default(uuid())
+  userId        String
+  user          User       @relation(fields: [userId], references: [id])
+  title         String
+  sourceType    String     // "pdf" | "text" | "url"
+  filename      String?
+  rawContent    String     // Full extracted text
+  status        String     @default("PENDING") // PENDING | PROCESSING | READY | FAILED
+  errorMessage  String?
+  difficulty    String     @default("medium") // easy | medium | hard
+  totalCards    Int        @default(0)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  topics        Topic[]
+  sessions      Session[]
+}
+
+model Topic {
+  id            String     @id @default(uuid())
+  documentId    String
+  document      Document   @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  title         String
+  description   String?
+  order         Int
+  createdAt     DateTime   @default(now())
+  concepts      Concept[]
+}
+
+model Concept {
+  id              String     @id @default(uuid())
+  topicId         String
+  topic           Topic      @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  title           String
+  content         String     // Main explanation
+  simplifications String     @default("{}") // JSON: { easy: "...", medium: "...", hard: "..." }
+  difficulty      Int        @default(5) // 1-10 scale
+  order           Int
+  createdAt       DateTime   @default(now())
+  cards           Card[]
+  quizzes         Quiz[]
+  progress        Progress[]
+}
+
+model Card {
+  id            String     @id @default(uuid())
+  conceptId     String
+  concept       Concept    @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+  type          String     // "LEARN" | "QUIZ" | "RECALL" | "SPLIT_REVEAL"
+  content       String     // JSON: varies by card type
+  level         String     @default("medium") // easy | medium | hard
+  order         Int
+  createdAt     DateTime   @default(now())
+}
+
+model Quiz {
+  id            String     @id @default(uuid())
+  conceptId     String
+  concept       Concept    @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+  question      String
+  options       String     // JSON array: ["A", "B", "C", "D"]
+  correctAnswer Int        // Index of correct option (0-3)
+  explanation   String?
+  difficulty    Int        @default(5) // 1-10 scale
+  createdAt     DateTime   @default(now())
+}
+
+model Progress {
+  id            String     @id @default(uuid())
+  userId        String
+  user          User       @relation(fields: [userId], references: [id])
+  conceptId     String
+  concept       Concept    @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+  state         String     @default("UNSEEN") // UNSEEN | INTRODUCED | TESTED | WEAK | STRONG | MASTERED
+  masteryScore  Int        @default(0) // 0-100
+  timesReviewed Int        @default(0)
+  lastSeen      DateTime?
+  nextReview    DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@unique([userId, conceptId])
+}
+
+model Session {
+  id              String     @id @default(uuid())
+  userId          String
+  user            User       @relation(fields: [userId], references: [id])
+  documentId      String
+  document        Document   @relation(fields: [documentId], references: [id])
+  status          String     @default("ACTIVE") // ACTIVE | COMPLETED | ABANDONED
+  difficulty      String     @default("medium")
+  cardsCompleted  Int        @default(0)
+  totalCards      Int        @default(0)
+  quizCorrect     Int        @default(0)
+  quizTotal       Int        @default(0)
+  startTime       DateTime   @default(now())
+  endTime         DateTime?
+}

@@ -1,0 +1,31 @@
+{
+  "name": "antigravity-backend",
+  "version": "1.0.0",
+  "description": "Project Antigravity — AI Learning Ecosystem Backend",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "nodemon --ignore prisma/ --ignore uploads/ src/index.js",
+    "start": "node src/index.js",
+    "db:generate": "npx prisma generate",
+    "db:migrate": "npx prisma migrate dev --name init",
+    "db:seed": "node prisma/seed.js",
+    "db:studio": "npx prisma studio"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.2",
+    "multer": "^1.4.5-lts.1",
+    "openai": "^6.37.0",
+    "pdf-parse": "^1.1.4",
+    "uuid": "^11.0.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "prisma": "^6.19.3"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
